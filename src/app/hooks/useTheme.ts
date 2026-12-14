@@ -11,6 +11,7 @@ import { lightTheme } from 'folds';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { onDarkFontWeight, onLightFontWeight } from '../../config.css';
 import { butterTheme, darkTheme, silverTheme } from '../../colors.css';
+import { steamColors, steamRadii } from '../../steam.css';
 import { useSetting } from '../state/hooks/settings';
 
 export enum ThemeKind {
@@ -46,8 +47,14 @@ export const ButterTheme: Theme = {
   classNames: ['butter-theme', butterTheme, onDarkFontWeight, 'prism-dark'],
 };
 
+export const SteamTheme: Theme = {
+  id: 'steam-theme',
+  kind: ThemeKind.Dark,
+  classNames: ['steam-theme', steamColors, steamRadii, onDarkFontWeight, 'prism-dark'],
+};
+
 export const useThemes = (): Theme[] => {
-  const themes: Theme[] = useMemo(() => [LightTheme, SilverTheme, DarkTheme, ButterTheme], []);
+  const themes: Theme[] = useMemo(() => [LightTheme, SilverTheme, DarkTheme, ButterTheme, SteamTheme], []);
 
   return themes;
 };
@@ -59,6 +66,7 @@ export const useThemeNames = (): Record<string, string> =>
       [SilverTheme.id]: 'Silver',
       [DarkTheme.id]: 'Dark',
       [ButterTheme.id]: 'Butter',
+      [SteamTheme.id]: 'Vapor',
     }),
     []
   );
